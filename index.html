@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AmiSankalp Admin Dashboard</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #fff;
+      --text: #161616;
+      --muted: #777;
+      --line: #e8e8e8;
+      --soft: #f1f1f1;
+      --accent: #f26a1b;
+      --navy: #1b2a4a;
+      --green: #6b9a2f;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111;
+        --card: #191919;
+        --text: #eee;
+        --muted: #999;
+        --line: #2b2b2b;
+        --soft: #242424;
+        --navy: #e6ebf7;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111;
+      --card: #191919;
+      --text: #eee;
+      --muted: #999;
+      --line: #2b2b2b;
+      --soft: #242424;
+      --navy: #e6ebf7;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      font-size: 15px
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5
+    }
+
+    header div.r {
+      display: flex;
+      gap: 8px
+    }
+
+    .wm {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: .5px;
+      line-height: 1
+    }
+
+    .wm small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 2.4px;
+      color: var(--green);
+      font-weight: 700;
+      margin-top: 4px
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 24px
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-bottom: 26px
+    }
+
+    .stats span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .8px
+    }
+
+    .stats b {
+      font-size: 24px;
+      font-weight: 600
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start
+    }
+
+    @media(max-width:860px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--card)
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 13px 0 5px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--text)
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--text)
+    }
+
+    .chk input {
+      width: auto
+    }
+
+    .preview {
+      height: 120px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer
+    }
+
+    .btn {
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .btn.full {
+      width: 100%;
+      margin-top: 16px
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line)
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--text)
+    }
+
+    .btn.del:hover {
+      color: #d33;
+      border-color: #d33
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap
+    }
+
+    .tools input {
+      flex: 1;
+      min-width: 150px
+    }
+
+    .tools select {
+      width: auto
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px
+    }
+
+    .camp {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      flex-direction: column
+    }
+
+    .camp.hidden {
+      opacity: .6
+    }
+
+    .thumb {
+      height: 140px;
+      background: var(--soft) center/cover;
+      display: grid;
+      place-items: center;
+      font-size: 36px
+    }
+
+    .body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1
+    }
+
+    .cat {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .body h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600
+    }
+
+    .body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .bar {
+      height: 4px;
+      background: var(--soft);
+      border-radius: 9px;
+      overflow: hidden
+    }
+
+    .bar div {
+      height: 100%;
+      background: var(--accent);
+      transition: width .4s
+    }
+
+    .nums {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .acts {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      flex-wrap: wrap
+    }
+
+    .acts .btn {
+      flex: 1;
+      padding: 7px;
+      white-space: nowrap
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 10px
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      display: none;
+      place-items: center;
+      z-index: 20;
+      padding: 20px
+    }
+
+    .modal.on {
+      display: grid
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 360px
+    }
+
+    .box h2 {
+      font-size: 16px
+    }
+
+    .box p {
+      color: var(--muted);
+      margin: 4px 0 12px;
+      font-size: 14px
+    }
+
+    .box .acts {
+      justify-content: flex-end;
+      margin-top: 16px
+    }
+
+    .box .acts .btn {
+      flex: none;
+      padding: 8px 16px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+      z-index: 40
+    }
+
+    .toast.show {
+      opacity: 1
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wm"><span style="color:var(--navy)">AMI</span><span
+        style="color:var(--accent)">SANKALP</span><small>SOCIAL FOUNDATION</small></div>
+    <div class="r"><button class="btn ghost" id="theme">Theme</button><button class="btn ghost" id="logout">Log
+        out</button></div>
+  </header>
+  <main>
+    <section class="stats">
+      <div><span>Campaigns</span><b id="sCount">0</b></div>
+      <div><span>Total goal</span><b id="sGoal">₹0</b></div>
+      <div><span>Raised</span><b id="sRaised">₹0</b></div>
+      <div><span>Progress</span><b id="sPct">0%</b></div>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2 id="formTitle">New campaign</h2>
+        <label for="name">Name</label>
+        <input id="name" placeholder="e.g. Education for 100 children" maxlength="70">
+        <div class="row">
+          <div><label for="goal">Fund limit (₹)</label><input id="goal" type="number" min="1"></div>
+          <div><label for="raised">Raised (₹)</label><input id="raised" type="number" min="0"></div>
+        </div>
+        <div class="row">
+          <div><label for="cat">Programme</label>
+            <select id="cat">
+              <option>Education</option>
+              <option>Health</option>
+              <option>Livelihood</option>
+              <option>Women Empowerment</option>
+              <option>Animal Welfare</option>
+              <option>Tree Plantation</option>
+            </select>
+          </div>
+          <div><label for="end">End date</label><input id="end" type="date"></div>
+        </div>
+        <label for="org">Location</label>
+        <input id="org" placeholder="e.g. Kolkata">
+        <label for="desc">Description</label>
+        <textarea id="desc" maxlength="600"></textarea>
+        <label>Image</label>
+        <div class="preview" id="preview">Click to upload</div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <label class="chk"><input type="checkbox" id="pub" checked> Show on website</label>
+        <button class="btn full" id="save">Add campaign</button>
+        <button class="btn ghost full" id="cancel" style="display:none;margin-top:8px">Cancel editing</button>
+      </section>
+      <section>
+        <div class="tools">
+          <input id="q" placeholder="Search…" aria-label="Search campaigns">
+          <select id="fcat" aria-label="Filter by programme">
+            <option value="">All programmes</option>
+            <option>Education</option>
+            <option>Health</option>
+            <option>Livelihood</option>
+            <option>Women Empowerment</option>
+            <option>Animal Welfare</option>
+            <option>Tree Plantation</option>
+          </select>
+          <select id="sort" aria-label="Sort">
+            <option value="new">Newest</option>
+            <option value="pct">Most complete</option>
+            <option value="goal">Highest goal</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="login">
+    <div class="box">
+      <h2>Admin login</h2>
+      <p>Enter the admin key to manage campaigns.</p>
+      <input id="keyIn" type="password" placeholder="Admin key" autocomplete="current-password">
+      <div class="acts"><button class="btn" id="keyGo">Log in</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <h2 id="mTitle"></h2>
+      <p id="mText"></p>
+      <input id="mInput" type="number" min="1" placeholder="Amount in ₹">
+      <div class="acts"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">OK</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = "https://amisankalp-admin.vercel.app";
+
+    const $ = id => document.getElementById(id);
+    const ICON = { Education: '📚', Health: '🩺', Livelihood: '🧵', 'Women Empowerment': '👩', 'Animal Welfare': '🐾', 'Tree Plantation': '🌳' };
+    let key = sessionStorage.getItem('ami_admin_key') || '', camps = [], editId = null, blob = null;
+
+    const money = n => '₹' + Number(n).toLocaleString('en-IN');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const imgUrl = p => !p ? '' : /^https?:/.test(p) ? p : API + p;
+    function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2400) }
+    function daysLeft(d) { if (!d) return 'No end date'; const n = Math.ceil((new Date(d) - new Date()) / 864e5); return n < 0 ? 'Ended' : n + ' days left' }
+
+    /* ---------- API ---------- */
+    async function api(path, opts = {}) {
+      const r = await fetch(API + path, { ...opts, headers: { ...(opts.headers || {}), 'x-admin-key': key } });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401) { logout(true); throw new Error('Wrong admin key'); }
+      if (!r.ok) throw new Error(d.error || 'Request failed');
+      return d;
+    }
+    async function refresh() {
+      try { camps = await api('/api/campaigns/admin/all'); render(); }
+      catch (e) { if (e.message !== 'Wrong admin key') toast('Could not load campaigns'); }
+    }
+
+    /* ---------- login ---------- */
+    function showLogin() { $('login').classList.add('on'); setTimeout(() => $('keyIn').focus(), 30) }
+    function logout(silent) { key = ''; sessionStorage.removeItem('ami_admin_key'); camps = []; render(); showLogin(); if (silent) toast('Wrong admin key') }
+    $('keyGo').onclick = async () => {
+      key = $('keyIn').value.trim(); if (!key) return;
+      try { camps = await api('/api/campaigns/admin/all'); sessionStorage.setItem('ami_admin_key', key); $('login').classList.remove('on'); $('keyIn').value = ''; render(); }
+      catch (e) { /* logout() already prompted */ }
+    };
+    $('keyIn').onkeydown = e => { if (e.key === 'Enter') $('keyGo').click() };
+    $('logout').onclick = () => logout();
+
+    /* ---------- dialog (prompt/confirm are blocked in embedded pages) ---------- */
+    let resolver = null;
+    function ask(title, text, withInput, okLabel) {
+      return new Promise(res => {
+        resolver = res; $('mTitle').textContent = title; $('mText').textContent = text;
+        $('mInput').style.display = withInput ? 'block' : 'none'; $('mInput').value = '';
+        $('mYes').textContent = okLabel || 'OK'; $('modal').classList.add('on');
+        if (withInput) setTimeout(() => $('mInput').focus(), 30);
+      });
+    }
+    function closeM(v) { $('modal').classList.remove('on'); if (resolver) { resolver(v); resolver = null } }
+    $('mNo').onclick = () => closeM(null);
+    $('mYes').onclick = () => closeM($('mInput').style.display === 'none' ? true : $('mInput').value);
+    $('modal').onclick = e => { if (e.target.id === 'modal') closeM(null) };
+    $('mInput').onkeydown = e => { if (e.key === 'Enter') $('mYes').click() };
+
+    /* ---------- render ---------- */
+    function render() {
+      const q = $('q').value.toLowerCase(), s = $('sort').value, f = $('fcat').value;
+      const list = camps.filter(c => (c.name + c.category + c.location).toLowerCase().includes(q) && (!f || c.category === f));
+      list.sort((a, b) => s === 'pct' ? b.percent - a.percent : s === 'goal' ? b.goal - a.goal : new Date(b.createdAt) - new Date(a.createdAt));
+      $('grid').innerHTML = list.length ? list.map(c => `
+    <article class="camp ${c.isPublished ? '' : 'hidden'}">
+      <div class="thumb" style="${c.image ? `background-image:url(${esc(imgUrl(c.image))})` : ''}">${c.image ? '' : ICON[c.category] || '💝'}</div>
+      <div class="body">
+        <span class="cat">${esc(c.category)}${c.status === 'completed' ? ' · Completed' : c.status === 'ended' ? ' · Ended' : ''}${c.isPublished ? '' : ' · Hidden'}</span>
+        <h3>${esc(c.name)}</h3><p>${esc(c.description || 'No description')}</p>
+        <div class="bar"><div style="width:${c.percent}%"></div></div>
+        <div class="nums"><span>${money(c.raised)} of ${money(c.goal)}</span><b>${c.percent}%</b></div>
+        <div class="meta"><span>${esc(c.location || '—')}</span><span>${c.donorCount} donors · ${daysLeft(c.endDate)}</span></div>
+        <div class="acts">
+          <button class="btn ghost" data-act="edit" data-id="${c._id}">Edit</button>
+          <button class="btn ghost" data-act="donate" data-id="${c._id}">+ Offline</button>
+          <button class="btn ghost" data-act="toggle" data-id="${c._id}">${c.isPublished ? 'Hide' : 'Publish'}</button>
+          <button class="btn ghost del" data-act="remove" data-id="${c._id}">Remove</button>
+        </div>
+      </div>
+    </article>`).join('') : '<div class="empty">No campaigns found.</div>';
+      const g = camps.reduce((a, c) => a + c.goal, 0), r = camps.reduce((a, c) => a + c.raised, 0);
+      $('sCount').textContent = camps.length; $('sGoal').textContent = money(g); $('sRaised').textContent = money(r);
+      $('sPct').textContent = (g ? Math.min(100, Math.round(r / g * 100)) : 0) + '%';
+    }
+
+    /* ---------- card actions ---------- */
+    $('grid').onclick = async e => {
+      const b = e.target.closest('button[data-act]'); if (!b) return;
+      const c = camps.find(x => x._id === b.dataset.id); if (!c) return;
+      try {
+        if (b.dataset.act === 'edit') return startEdit(c);
+        if (b.dataset.act === 'remove') {
+          if (!await ask('Remove campaign', `Remove “${c.name}”? This cannot be undone.`, false, 'Remove')) return;
+          await api('/api/campaigns/' + c._id, { method: 'DELETE' });
+          if (editId === c._id) resetForm();
+          toast('Campaign removed');
+        } else if (b.dataset.act === 'toggle') {
+          await api('/api/campaigns/' + c._id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isPublished: !c.isPublished }) });
+          toast(c.isPublished ? 'Hidden from website' : 'Published on website');
+        } else {
+          const v = await ask('Add offline donation', `Cash / bank transfer received for “${c.name}”`, true, 'Add');
+          if (v === null) return;
+          const n = Number(v); if (!(n > 0)) { toast('Enter a valid amount'); return }
+          await api(`/api/campaigns/${c._id}/offline-donation`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: n }) });
+          toast('Donation added');
+        }
+        await refresh();
+      } catch (err) { if (err.message !== 'Wrong admin key') toast(err.message) }
+    };
+
+    /* ---------- form: add / edit ---------- */
+    function resetForm() {
+      editId = null; blob = null;
+      ['name', 'goal', 'raised', 'end', 'org', 'desc'].forEach(i => $(i).value = '');
+      $('cat').selectedIndex = 0; $('pub').checked = true; $('file').value = '';
+      $('preview').style.backgroundImage = ''; $('preview').textContent = 'Click to upload';
+      $('formTitle').textContent = 'New campaign'; $('save').textContent = 'Add campaign'; $('cancel').style.display = 'none';
+    }
+    function startEdit(c) {
+      editId = c._id; blob = null;
+      $('name').value = c.name; $('goal').value = c.goal; $('raised').value = c.raised; $('cat').value = c.category;
+      $('end').value = c.endDate ? c.endDate.slice(0, 10) : ''; $('org').value = c.location || ''; $('desc').value = c.description || '';
+      $('pub').checked = c.isPublished; $('file').value = '';
+      $('preview').style.backgroundImage = c.image ? `url(${imgUrl(c.image)})` : ''; $('preview').textContent = c.image ? '' : 'Click to upload';
+      $('formTitle').textContent = 'Edit campaign'; $('save').textContent = 'Save changes'; $('cancel').style.display = 'block';
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    $('cancel').onclick = resetForm;
+
+    $('preview').onclick = () => $('file').click();
+    $('file').onchange = e => {                       // shrink the image in the browser before upload
+      const f = e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), im = new Image();
+      im.onload = () => {
+        const w = Math.min(900, im.width), h = im.height * w / im.width, cv = document.createElement('canvas');
+        cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+        cv.toBlob(b => { blob = b; $('preview').style.backgroundImage = `url(${URL.createObjectURL(b)})`; $('preview').textContent = ''; }, 'image/jpeg', .8);
+        URL.revokeObjectURL(url);
+      };
+      im.src = url;
+    };
+
+    $('save').onclick = async () => {
+      const name = $('name').value.trim(), goal = Number($('goal').value), raised = Number($('raised').value) || 0;
+      if (!name || !(goal > 0)) { toast('Enter a name and a valid fund limit'); return }
+      if (raised < 0) { toast('Raised cannot be negative'); return }
+      const fd = new FormData();
+      fd.append('name', name); fd.append('goal', goal); fd.append('raised', raised); fd.append('category', $('cat').value);
+      fd.append('endDate', $('end').value); fd.append('location', $('org').value.trim()); fd.append('description', $('desc').value.trim());
+      fd.append('isPublished', $('pub').checked);
+      if (blob) fd.append('image', blob, 'campaign.jpg');
+      $('save').disabled = true;
+      try {
+        await api(editId ? '/api/campaigns/' + editId : '/api/campaigns', { method: editId ? 'PUT' : 'POST', body: fd });
+        toast(editId ? 'Changes saved' : 'Campaign added');
+        resetForm(); await refresh();
+      } catch (err) { if (err.message !== 'Wrong admin key') toast(err.message) }
+      finally { $('save').disabled = false }
+    };
+
+    $('q').oninput = render; $('sort').onchange = render; $('fcat').onchange = render;
+    $('theme').onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = dark ? 'light' : 'dark' };
+
+    if (key) refresh().then(() => { if (!camps.length && !key) showLogin() }); else showLogin();
+  </script>
+</body>
+
+</html>
